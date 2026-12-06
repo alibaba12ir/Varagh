@@ -2,15 +2,24 @@
  "id": "./",
  "name": "ورق · Varaq",
  "short_name": "ورق",
- "description": "کتاب‌خوان فارسی/انگلیسی، بدون حساب کاربری",
+ "description": "کتاب‌خوان فارسی/انگلیسی؛ آفلاین و بدون حساب کاربری",
  "lang": "fa",
  "dir": "rtl",
- "start_url": "./",
+ "start_url": "./?source=pwa",
  "scope": "./",
  "display": "standalone",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
  "orientation": "any",
- "background_color": "#fbf7ee",
- "theme_color": "#223a6b",
+ "background_color": "#a9c9bc",
+ "theme_color": "#fbf8f1",
+ "categories": [
+  "books",
+  "education",
+  "productivity"
+ ],
  "icons": [
   {
    "src": "icon-192.png",
@@ -30,5 +39,73 @@
    "type": "image/png",
    "purpose": "maskable"
   }
- ]
+ ],
+ "shortcuts": [
+  {
+   "name": "ادامهٔ مطالعه",
+   "short_name": "ادامه",
+   "description": "آخرین کتابی که می‌خواندید",
+   "url": "./?action=continue",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "share_target": {
+  "action": "./share-target",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {
+   "files": [
+    {
+     "name": "files",
+     "accept": [
+      ".epub",
+      ".pdf",
+      ".txt",
+      ".md",
+      ".markdown",
+      ".html",
+      ".htm",
+      ".fb2",
+      ".docx",
+      ".cbz",
+      ".mobi",
+      ".azw3",
+      "application/epub+zip",
+      "application/pdf",
+      "text/plain",
+      "text/markdown",
+      "text/html"
+     ]
+    }
+   ]
+  }
+ },
+ "file_handlers": [
+  {
+   "action": "./?source=file",
+   "accept": {
+    "application/epub+zip": [
+     ".epub"
+    ],
+    "application/pdf": [
+     ".pdf"
+    ],
+    "text/markdown": [
+     ".md",
+     ".markdown"
+    ],
+    "text/plain": [
+     ".txt"
+    ]
+   }
+  }
+ ],
+ "launch_handler": {
+  "client_mode": "navigate-existing"
+ }
 }
